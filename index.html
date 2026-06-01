@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd1dc,#ffe8f0);
+    overflow-x:hidden;
+    text-align:center;
+    color:#333;
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    top:0;
+    left:0;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.envelope{
+    font-size:100px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.envelope:hover{
+    transform:scale(1.1);
+}
+
+.hidden{
+    display:none;
+}
+
+.content{
+    padding:50px 20px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+h2{
+    margin:40px 0 20px;
+}
+
+.letter{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    line-height:1.8;
+}
+
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.gallery img{
+    width:280px;
+    height:350px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.memory{
+    background:white;
+    max-width:700px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.final{
+    padding:80px 20px;
+}
+
+.final h1{
+    font-size:4rem;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    cursor:pointer;
+    background:#ff5c8a;
+    color:white;
+    margin-top:20px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+audio{
+    margin-top:20px;
+}
+
+.typewriter{
+    overflow:hidden;
+    border-right:.15em solid #ff5c8a;
+    white-space:nowrap;
+    animation:
+    typing 4s steps(40,end),
+    blink .75s step-end infinite;
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:100%}
+}
+
+@keyframes blink{
+    from,to{border-color:transparent}
+    50%{border-color:#ff5c8a}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<section class="hero" id="welcome">
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <h1>Happy Birthday My Love ❤️</h1>
+    <p>Tap the envelope to open your surprise.</p>
+</section>
+
+<section class="content hidden" id="content">
+
+    <h1 class="typewriter">For The Most Special Girl ❤️</h1>
+
+    <audio controls loop>
+        <source src="YOUR_MUSIC.mp3" type="audio/mpeg">
+    </audio>
+
+    <h2>💌 My Letter To You</h2>
+
+    <div class="letter">
+        <p>
+            Happy Birthday, my love.
+        </p>
+
+        <p>
+            Today is all about celebrating the amazing person you are.
+            Thank you for every smile, every memory, every laugh,
+            and every moment we've shared together.
+        </p>
+
+        <p>
+            No matter what happens, I want you to know that you are
+            appreciated, cherished, and deeply loved.
+        </p>
+
+        <p>
+            I hope your birthday is filled with happiness,
+            dreams coming true, and beautiful memories.
+        </p>
+
+        <p>
+            I love you more than words can ever explain. ❤️
+        </p>
+    </div>
+
+    <h2>📸 Our Memories</h2>
+
+    <div class="gallery">
+        <img src="YOUR_PHOTO_1.jpg">
+        <img src="YOUR_PHOTO_2.jpg">
+        <img src="YOUR_PHOTO_3.jpg">
+    </div>
+
+    <h2>✨ Some Of My Favorite Things About You</h2>
+
+    <div class="memory">
+        ❤️ Your beautiful smile
+    </div>
+
+    <div class="memory">
+        ❤️ Your kindness and caring heart
+    </div>
+
+    <div class="memory">
+        ❤️ The way you make my days better
+    </div>
+
+    <div class="memory">
+        ❤️ Every memory we've created together
+    </div>
+
+    <div class="final">
+        <h1>🎂 Happy Birthday 🎂</h1>
+        <p>
+            Thank you for being part of my life.
+        </p>
+        <p>
+            I love you forever and always. ❤️
+        </p>
+    </div>
+
+</section>
+
+<script>
+function openLetter(){
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("content").classList.remove("hidden");
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
